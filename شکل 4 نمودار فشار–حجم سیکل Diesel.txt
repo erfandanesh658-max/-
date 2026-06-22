@@ -1,0 +1,49 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+
+V1 = 14
+V2 = 1
+V3 = 2.605
+V4 = 14
+
+P1 = 100
+P2 = 4020
+P3 = 4020
+P4 = 381
+
+
+V_12 = np.linspace(V1, V2, 100)
+P_12 = P1 * (V1 / V_12) ** 1.4
+
+
+V_23 = np.linspace(V2, V3, 50)
+P_23 = np.full_like(V_23, P2)
+
+
+V_34 = np.linspace(V3, V4, 100)
+P_34 = P3 * (V3 / V_34) ** 1.4
+
+# 4→1 (حجم ثابت)
+V_41 = [V4, V4]
+P_41 = [P4, P1]
+
+
+plt.figure(figsize=(7,5))
+
+plt.plot(V_12, P_12, label="1-2 Compression")
+plt.plot(V_23, P_23, label="2-3 Heat Addition (P const)")
+plt.plot(V_34, P_34, label="3-4 Expansion")
+plt.plot(V_41, P_41, label="4-1 Heat Rejection")
+
+
+plt.scatter([V1, V2, V3, V4], [P1, P2, P3, P4], color='red')
+
+plt.title("P–V Diagram of Diesel Cycle")
+plt.xlabel("Volume (relative)")
+plt.ylabel("Pressure (kPa)")
+plt.grid(True)
+plt.legend()
+
+plt.savefig("Diesel_PV.png", dpi=300, bbox_inches='tight')
+plt.show()

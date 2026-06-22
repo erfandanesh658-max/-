@@ -1,0 +1,42 @@
+clc
+clear
+close all
+
+theta = linspace(0,720,3000);
+
+EVO = 135;      % 45 BBDC
+EVC = 375;      % 15 ATDC
+
+Lmax = 8.5;     % mm
+
+lift = zeros(size(theta));
+
+for i=1:length(theta)
+
+    if theta(i)>=EVO && theta(i)<=EVC
+
+        x = (theta(i)-EVO)/(EVC-EVO);
+
+        lift(i)=Lmax*sin(pi*x);
+
+    end
+
+end
+
+figure('Color','w')
+
+plot(theta,lift,'LineWidth',2)
+
+grid on
+box on
+
+xlabel('Crank Angle (deg)')
+ylabel('Exhaust Valve Lift (mm)')
+
+title('Exhaust Valve Lift vs Crank Angle')
+
+xlim([0 720])
+ylim([0 9])
+
+xline(EVO,'--r','EVO')
+xline(EVC,'--r','EVC')

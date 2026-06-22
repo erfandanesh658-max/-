@@ -1,0 +1,50 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+gamma = 1.4
+
+
+V1 = 14
+V2 = 1
+
+P1 = 100
+
+P2 = P1 * (V1 / V2) ** gamma   # ≈ 4020 kPa
+
+P3 = 13062  # from your previous Dual/Otto consistent model
+
+V3 = 1
+V4 = 17
+
+
+V_12 = np.linspace(V1, V2, 200)
+P_12 = P1 * (V1 / V_12) ** gamma
+
+
+V_23 = [V2, V2]
+P_23 = [P2, P3]
+
+V_34 = np.linspace(V3, V4, 200)
+P_34 = P3 * (V3 / V_34) ** gamma
+
+V_41 = np.linspace(V4, V1, 100)
+P_41 = np.full_like(V_41, P1)
+
+plt.figure(figsize=(8,5))
+
+plt.plot(V_12, P_12, label="1-2 Compression")
+plt.plot(V_23, P_23, label="2-3 Heat Addition (V const)")
+plt.plot(V_34, P_34, label="3-4 Expansion")
+plt.plot(V_41, P_41, label="4-1 Heat Rejection (P const)")
+
+plt.title("P–V Diagram of Atkinson Cycle (Corrected)")
+plt.xlabel("Relative Volume (V/V1)")
+plt.ylabel("Pressure [kPa]")
+plt.grid(True, alpha=0.3)
+plt.legend()
+
+plt.xlim(0, 14)
+plt.ylim(0, 14000)
+
+plt.savefig("Atkinson_correct_final.png", dpi=300, bbox_inches='tight')
+plt.show()

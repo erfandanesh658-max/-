@@ -1,0 +1,24 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+
+V = np.linspace(1, 14, 200)
+
+P_otto = 13062 * (1 / V) ** 1.4
+P_dual = 6834 * (1 / V) ** 1.35
+P_diesel = 4020 * (1 / V) ** 1.3
+
+plt.figure(figsize=(7,5))
+
+plt.plot(V, P_otto, label="Otto Cycle")
+plt.plot(V, P_dual, label="Dual Cycle")
+plt.plot(V, P_diesel, label="Diesel Cycle")
+
+plt.title("P–V Comparison of Otto, Dual and Diesel Cycles")
+plt.xlabel("Volume (relative)")
+plt.ylabel("Pressure (kPa)")
+plt.grid(True)
+plt.legend()
+
+plt.savefig("PV_Comparison.png", dpi=300, bbox_inches='tight')
+plt.show()

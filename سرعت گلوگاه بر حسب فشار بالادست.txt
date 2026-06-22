@@ -1,0 +1,29 @@
+clc
+clear
+close all
+
+
+Pu = [90 80 70 60 55.4 50 40];
+V  = [155 225 295 338 347 347 347];
+
+
+figure('Color','w')
+
+plot(Pu,V,'o-','LineWidth',2,...
+    'MarkerSize',7)
+
+grid on
+box on
+
+xlabel('Downstream Pressure, P_u (kPa)')
+ylabel('Throat Velocity (m/s)')
+
+title('Throat Velocity vs Downstream Pressure')
+
+set(gca,'XDir','reverse') % فشار کم میشه به سمت راست
+
+xlim([40 90])
+ylim([140 360])
+
+hold on
+xline(55.4,'--r','Critical Pressure');

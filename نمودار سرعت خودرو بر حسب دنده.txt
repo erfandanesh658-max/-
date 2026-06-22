@@ -1,0 +1,19 @@
+import matplotlib.pyplot as plt
+
+
+gears = [1, 2, 3, 4, 5]
+speeds = [45, 86, 121, 159, 202]
+
+
+plt.figure(figsize=(7,5))
+
+plt.plot(gears, speeds, marker='o', linewidth=2)
+
+plt.title("Vehicle Speed vs Gear Number")
+plt.xlabel("Gear Number")
+plt.ylabel("Speed (km/h)")
+plt.grid(True, alpha=0.3)
+
+plt.xticks(gears)
+
+plt.show()

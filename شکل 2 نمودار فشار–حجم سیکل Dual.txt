@@ -1,0 +1,48 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+
+V1 = 14
+V2 = 1
+V3 = 1
+V4 = 1.65
+V5 = 14
+
+P1 = 100
+P2 = 4020
+P3 = 6834
+P4 = 6834
+P5 = 346
+
+
+V_12 = np.linspace(V1, V2, 100)
+P_12 = P1 * (V1 / V_12) ** 1.4  
+
+V_23 = [V2, V3]
+P_23 = [P2, P3]                
+
+V_34 = np.linspace(V3, V4, 100)
+P_34 = np.full_like(V_34, P3)   
+
+V_45 = np.linspace(V4, V5, 100)
+P_45 = P4 * (V4 / V_45) ** 1.4   
+
+
+plt.figure(figsize=(7,5))
+
+plt.plot(V_12, P_12, label="1-2 Compression")
+plt.plot(V_23, P_23, label="2-3 Constant Volume")
+plt.plot(V_34, P_34, label="3-4 Constant Pressure")
+plt.plot(V_45, P_45, label="4-5 Expansion")
+
+
+plt.scatter([V1, V2, V3, V4, V5], [P1, P2, P3, P4, P5], color='red')
+
+plt.title("P–V Diagram of Dual Cycle")
+plt.xlabel("Volume (relative)")
+plt.ylabel("Pressure (kPa)")
+plt.grid(True)
+plt.legend()
+
+plt.savefig("Dual_PV.png", dpi=300, bbox_inches='tight')
+plt.show()

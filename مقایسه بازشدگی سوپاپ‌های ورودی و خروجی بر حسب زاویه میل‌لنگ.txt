@@ -1,0 +1,67 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+theta = np.linspace(0,720,3000)
+
+
+IVO = 345
+IVC = 585
+
+
+EVO = 135
+EVC = 375
+
+Lmax = 9
+
+intake = np.zeros_like(theta)
+exhaust = np.zeros_like(theta)
+
+
+for i,t in enumerate(theta)
+
+    if IVO = t = IVC
+
+        x = (t-IVO)(IVC-IVO)
+
+        intake[i] = Lmaxnp.sin(np.pix)
+
+
+for i,t in enumerate(theta)
+
+    if EVO = t = EVC
+
+        x = (t-EVO)(EVC-EVO)
+
+        exhaust[i] = Lmaxnp.sin(np.pix)
+
+
+plt.figure(figsize=(10,5))
+
+plt.plot(theta,intake,
+         linewidth=2,
+         label='Intake Valve')
+
+plt.plot(theta,exhaust,
+         linewidth=2,
+         label='Exhaust Valve')
+
+plt.axvline(IVO,linestyle='--')
+plt.axvline(IVC,linestyle='--')
+
+plt.axvline(EVO,linestyle='--')
+plt.axvline(EVC,linestyle='--')
+
+plt.grid(True)
+
+plt.xlabel('Crank Angle (deg)')
+plt.ylabel('Valve Lift (mm)')
+
+plt.title('Comparison of Intake and Exhaust Valve Lift')
+
+plt.xlim(0,720)
+plt.ylim(0,10)
+
+plt.legend()
+
+plt.tight_layout()
+plt.show()

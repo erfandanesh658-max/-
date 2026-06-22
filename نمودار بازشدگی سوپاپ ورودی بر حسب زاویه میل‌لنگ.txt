@@ -1,0 +1,44 @@
+clc
+clear
+close all
+
+theta = linspace(0,720,3000);
+
+IVO = 345;      % 15° BTDC
+IVC = 585;      % 45° ABDC
+
+Lmax = 9;       % mm
+
+lift = zeros(size(theta));
+
+for i = 1:length(theta)
+
+    if theta(i)>=IVO && theta(i)<=IVC
+
+        x = (theta(i)-IVO)/(IVC-IVO);
+
+        lift(i) = Lmax*sin(pi*x);
+
+    end
+
+end
+
+figure('Color','w')
+
+plot(theta,lift,'b','LineWidth',2)
+
+grid on
+box on
+
+xlabel('Crank Angle (deg)')
+ylabel('Intake Valve Lift (mm)')
+
+title('Intake Valve Lift vs Crank Angle')
+
+xlim([0 720])
+ylim([0 10])
+
+xline(IVO,'--r','IVO')
+xline(IVC,'--r','IVC')
+
+set(gca,'FontSize',12)

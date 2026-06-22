@@ -1,0 +1,24 @@
+import matplotlib.pyplot as plt
+
+
+r = [12, 13, 14, 15, 16, 17, 18]
+Tmax = [2136, 2276, 2417, 2560, 2704, 2849, 2997]
+
+
+plt.figure(figsize=(7,5))
+
+plt.plot(r, Tmax, marker='o', linewidth=2, label='Tmax')
+
+plt.axhline(y=2500, color='red', linestyle='--', linewidth=2, label='Temperature Limit = 2500 K')
+
+plt.title("Maximum Cycle Temperature vs Compression Ratio (Dual Cycle)")
+plt.xlabel("Compression Ratio, r")
+plt.ylabel("Maximum Temperature (K)")
+plt.grid(True)
+plt.legend()
+
+
+plt.savefig("Dual_Tmax_plot.png", dpi=300, bbox_inches='tight')
+
+
+plt.show()
